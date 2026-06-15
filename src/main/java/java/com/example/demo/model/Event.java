@@ -1,4 +1,4 @@
-package be.enterpriseapps.ngoapp.model;
+package java.com.example.demo.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -47,6 +47,4 @@ public class Event {
     public void setContactEmail(String contactEmail) { this.contactEmail = contactEmail; }
     public Location getLocatie() { return locatie; }
     public void setLocatie(Location locatie) { this.locatie = locatie; }
-}
-public class Event {
 }

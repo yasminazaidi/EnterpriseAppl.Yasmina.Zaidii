@@ -1,4 +1,4 @@
-package be.enterpriseapps.ngoapp.model;
+package java.com.example.demo.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

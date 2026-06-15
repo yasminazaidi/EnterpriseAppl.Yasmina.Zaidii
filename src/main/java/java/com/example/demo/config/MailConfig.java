@@ -1,5 +1,4 @@
-package be.enterpriseapps.ngoapp.config;
-
+package java.com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,9 +16,9 @@ public class MailConfig {
         mailSender.setHost("sandbox.smtp.mailtrap.io");
         mailSender.setPort(2525);
 
-
-        mailSender.setUsername("3e69880461d8ec");
-        mailSender.setPassword("bf9bf39aede194");
+        // Remplace ici par les identifiants de Yasmine
+        mailSender.setUsername("ton_username_ici");
+        mailSender.setPassword("ton_password_ici");
 
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");

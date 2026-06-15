@@ -1,6 +1,6 @@
-package be.enterpriseapps.ngoapp.repository;
+package com.example.demo.repository;
 
-import be.enterpriseapps.ngoapp.model.Event;
+import com.example.demo.model.Event;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 

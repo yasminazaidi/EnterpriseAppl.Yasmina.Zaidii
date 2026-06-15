@@ -1,4 +1,4 @@
-package be.enterpriseapps.ngoapp.dto;
+package java.com.example.demo.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

@@ -1,11 +1,11 @@
-package be.enterpriseapps.ngoapp.controller;
+package java.com.example.demo.controller;
 
-import be.enterpriseapps.ngoapp.dto.ContactForm;
-import be.enterpriseapps.ngoapp.dto.EventForm;
-import be.enterpriseapps.ngoapp.model.Event;
-import be.enterpriseapps.ngoapp.model.Location;
-import be.enterpriseapps.ngoapp.repository.EventRepository;
-import be.enterpriseapps.ngoapp.repository.LocationRepository;
+import java.com.example.demo.dto.ContactForm;
+import java.com.example.demo.dto.EventForm;
+import java.com.example.demo.model.Event;
+import java.com.example.demo.model.Location;
+import com.example.demo.repository.EventRepository;
+import com.example.demo.repository.LocationRepository;
 import jakarta.validation.Valid;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -14,7 +14,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 
 @Controller
 public class WebController {

@@ -1,9 +1,9 @@
-package be.enterpriseapps.ngoapp.config;
+package java.com.example.demo.config;
 
-import be.enterpriseapps.ngoapp.model.Event;
-import be.enterpriseapps.ngoapp.model.Location;
-import be.enterpriseapps.ngoapp.repository.EventRepository;
-import be.enterpriseapps.ngoapp.repository.LocationRepository;
+import java.com.example.demo.model.Event;
+import java.com.example.demo.model.Location;
+import com.example.demo.repository.EventRepository;
+import com.example.demo.repository.LocationRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
