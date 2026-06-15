@@ -2,8 +2,8 @@ package be.enterpriseapps.ngoapp.config;
 
 import be.enterpriseapps.ngoapp.model.Event;
 import be.enterpriseapps.ngoapp.model.Location;
-import be.enterpriseapps.ngoapp.repostory.EventRepository;
-import be.enterpriseapps.ngoapp.repostory.LocationRepository;
+import be.enterpriseapps.ngoapp.repository.EventRepository;
+import be.enterpriseapps.ngoapp.repository.LocationRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -1,4 +1,4 @@
-package be.enterpriseapps.ngoapp.repostory;
+package be.enterpriseapps.ngoapp.repository;
 
 import be.enterpriseapps.ngoapp.model.Location;
 import org.springframework.data.jpa.repository.JpaRepository;
