@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | NGO Anderlecht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --mauve-deep: #1e0b3a; --gold-met: #c5a059; --premium-red: #b11226; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; color: #1e0b3a; }
+        .bg-mauve-deep { background-color: var(--mauve-deep); }
+        .text-gold { color: var(--gold-met); }
+        .bg-red-premium { background-color: var(--premium-red); }
+        /* Inputs luxueux : Ligne en dessous seulement */
+        .premium-input { border: none; border-bottom: 2px solid #e2e8f0; padding: 1rem 0; width: 100%; transition: all 0.4s; background: transparent; font-weight: 500; font-size: 1rem; color: #1e0b3a;}
+        .premium-input:focus { outline: none; border-color: var(--gold-met); padding-left: 10px; }
+        .premium-card { background: white; border: 1px solid rgba(197, 160, 89, 0.2); box-shadow: 0 30px 60px -12px rgba(30, 11, 58, 0.08); }
+        .label-elite { font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.3em; color: var(--gold-met); display: block; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-mauve-deep text-white py-5 shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-red-premium flex items-center justify-center rotate-45 border border-white/20 rounded-sm">
+                <span class="rotate-[-45deg] font-bold text-xs">1070</span>
+            </div>
+            <div class="tracking-[0.2em]">
+                <h1 class="text-xl font-extrabold italic uppercase">NGO <span class="text-gold">Anderlecht</span></h1>
+                <p class="text-[10px] uppercase font-light text-white/60">Community Excellence Unit</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex gap-8 text-[11px] uppercase font-semibold tracking-widest">
+            <a th:href="@{/}" class="hover:text-gold transition-colors">Agenda</a>
+            <a th:href="@{/new}" class="hover:text-gold transition-colors">Nieuw Event</a>
+            <a th:href="@{/about}" class="hover:text-gold transition-colors">Over Ons</a>
+            <a th:href="@{/contact}" class="text-gold border-b border-gold pb-1">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-grow flex flex-col items-center justify-center py-20 px-6">
+    <div class="max-w-4xl w-full text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-extrabold text-mauve-deep uppercase italic tracking-tighter leading-none">
+            Neem contact <br><span class="text-gold">Met Ons Op.</span>
+        </h2>
+        <div class="w-24 h-1 bg-gold mx-auto mt-8 opacity-60 mb-4"></div>
+        <p class="text-slate-500 font-bold text-xs uppercase tracking-[0.2em]">Heb je vragen of opmerkingen? Laat het ons weten.</p>
+    </div>
+
+    <!-- MESSAGES DE RETOUR BOLD -->
+    <div th:if="${successMessage}" class="max-w-3xl w-full bg-white text-green-700 p-6 mb-12 text-center text-xs font-bold uppercase tracking-[0.3em] border-2 border-green-500 shadow-lg">
+        Bedankt! Je bericht is succesvol verzonden.
+    </div>
+
+    <div th:if="${sendError}" class="max-w-3xl w-full bg-white text-[#b11226] p-6 mb-12 text-center text-xs font-bold uppercase tracking-[0.3em] border-2 border-[#b11226] shadow-lg">
+        Er ging iets mis bij het verzenden. Probeer opnieuw.
+    </div>
+
+    <div class="max-w-3xl w-full premium-card p-12 md:p-20 relative overflow-hidden bg-white">
+        <form th:action="@{/contact}" th:object="${contactForm}" method="post" class="relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <label class="label-elite">Jouw Naam</label>
+                    <input type="text" th:field="*{naam}" class="premium-input" placeholder="Voornaam & Naam">
+                    <p th:if="${#fields.hasErrors('naam')}" th:errors="*{naam}" class="text-[#b11226] text-[10px] mt-2 font-bold italic"></p>
+                </div>
+                <div>
+                    <label class="label-elite">E-mailadres</label>
+                    <input type="email" th:field="*{email}" class="premium-input" placeholder="jouw@email.be">
+                    <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-[#b11226] text-[10px] mt-2 font-bold italic"></p>
+                </div>
+            </div>
+            <div class="mb-12">
+                <label class="label-elite">Onderwerp</label>
+                <input type="text" th:field="*{onderwerp}" class="premium-input" placeholder="Waarover gaat het?">
+                <p th:if="${#fields.hasErrors('onderwerp')}" th:errors="*{onderwerp}" class="text-[#b11226] text-[10px] mt-2 font-bold italic"></p>
+            </div>
+            <div class="mb-16">
+                <label class="label-elite">Bericht</label>
+                <textarea th:field="*{bericht}" rows="4" class="premium-input resize-none" placeholder="Typ hier je vraag of opmerking..."></textarea>
+                <p th:if="${#fields.hasErrors('bericht')}" th:errors="*{bericht}" class="text-[#b11226] text-[10px] mt-2 font-bold italic"></p>
+            </div>
+            <div class="text-center mt-10">
+                <button type="submit" class="group relative inline-flex items-center justify-center px-16 py-5 overflow-hidden font-bold text-white bg-[#1e0b3a] hover:bg-[#c5a059] transition-all shadow-xl w-full md:w-auto">
+                    <span class="relative uppercase text-xs tracking-[0.4em]">Bericht Versturen</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer class="bg-mauve-deep text-white py-12 border-t-8 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+        <p class="text-gold font-bold tracking-[0.3em] uppercase text-sm">NGO Anderlecht 1070</p>
+        <p class="text-white/40 text-[10px] uppercase mt-2 font-medium tracking-widest">© 2026 Strategy & Design Unit</p>
+    </div>
+</footer>
+</body>
+</html>

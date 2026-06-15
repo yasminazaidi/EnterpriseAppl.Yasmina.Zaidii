@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Over Ons | NGO Anderlecht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --mauve-deep: #1e0b3a; --gold-met: #c5a059; --premium-red: #b11226; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; }
+        .bg-mauve-deep { background-color: var(--mauve-deep); }
+        .text-gold { color: var(--gold-met); }
+        .text-mauve-deep { color: var(--mauve-deep); }
+        .bg-red-premium { background-color: var(--premium-red); }
+        .strategy-box { border-left: 2px solid var(--gold-met); padding-left: 2rem; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+<!-- HEADER -->
+<header class="bg-mauve-deep text-white shadow-2xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-red-premium flex items-center justify-center rounded-sm rotate-45 border border-white/20">
+                <span class="rotate-[-45deg] font-bold text-xs">1070</span>
+            </div>
+            <div class="tracking-[0.2em]">
+                <h1 class="text-xl font-extrabold italic uppercase">NGO <span class="text-gold">Anderlecht</span></h1>
+                <p class="text-[10px] uppercase font-light text-white/60">Community Excellence Unit</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex gap-8 text-[11px] uppercase font-semibold tracking-widest">
+            <a th:href="@{/}" class="hover:text-gold transition-colors">Agenda</a>
+            <a th:href="@{/new}" class="hover:text-gold transition-colors">Nieuw Event</a>
+            <a th:href="@{/about}" class="text-gold border-b border-gold pb-1">Over Ons</a>
+            <a th:href="@{/contact}" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-grow">
+    <!-- HERO SECTION -->
+    <section class="py-24 bg-mauve-deep text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative z-10">
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.5em] mb-6 block">Sinds 2010 | Brussel</span>
+                <h2 class="text-6xl md:text-7xl font-extrabold uppercase italic mb-8 tracking-tighter leading-none">
+                    Samen <br><span class="text-gold">Sterker.</span>
+                </h2>
+                <p class="text-white/70 text-lg font-light max-w-md leading-relaxed italic">
+                    "Wij geloven in een hechte gemeenschap waar iedereen kansen krijgt en meetelt in het hart van Anderlecht."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENU -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div class="md:col-span-2">
+                <h3 class="text-xs font-bold text-gold uppercase tracking-[0.3em] mb-12">Wie zijn wij?</h3>
+                <div class="strategy-box mb-12">
+                    <p class="text-3xl font-bold text-[#1e0b3a] leading-tight italic">
+                        "Onze missie is het ondersteunen van buurtbewoners en het verbinden van lokale organisaties."
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-[#1e0b3a] font-medium leading-relaxed">
+                    <p>
+                        NGO Anderlecht zet zich dagelijks in voor mensen die het minder breed hebben. Met behulp van vrijwilligers en lokale partners organiseren we evenementen, opleidingen en hulpmomenten.
+                    </p>
+                    <p>
+                        Via dit platform willen we een centraal overzicht bieden van alles wat er leeft in de wijk. Zo blijft iedereen op de hoogte en maken we sociaal engagement laagdrempelig.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ENCART INFO (Plus de gris, fond blanc avec bordure luxe) -->
+            <div class="space-y-12">
+                <div class="bg-white p-10 border border-[rgba(197,160,89,0.3)] shadow-[0_10px_30px_-10px_rgba(30,11,58,0.1)] border-t-4 border-t-gold">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#1e0b3a] mb-8 border-b border-slate-100 pb-4">Onze Gegevens</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-[9px] uppercase font-bold text-gold tracking-widest mb-1">Hoofdkwartier</p>
+                            <p class="text-sm font-bold text-[#1e0b3a]">Campus Kaai</p>
+                            <p class="text-sm font-medium text-slate-500 mt-1">Nijverheidskaai 170<br>1070 Anderlecht</p>
+                        </div>
+                        <div>
+                            <p class="text-[9px] uppercase font-bold text-gold tracking-widest mb-1">E-mail</p>
+                            <p class="text-sm font-bold text-[#b11226]">info@ngo-anderlecht.be</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-mauve-deep text-white py-12 border-t-8 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+        <p class="text-gold font-bold tracking-[0.3em] uppercase text-sm">NGO Anderlecht 1070</p>
+        <p class="text-white/40 text-[10px] uppercase mt-2 font-medium tracking-widest">© 2026 Strategy & Design Unit</p>
+    </div>
+</footer>
+</body>
+</html>

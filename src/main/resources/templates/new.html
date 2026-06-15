@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nieuw Evenement | NGO Anderlecht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --mauve-deep: #1e0b3a; --gold-met: #c5a059; --premium-red: #b11226; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; }
+        .bg-mauve-deep { background-color: var(--mauve-deep); }
+        .text-gold { color: var(--gold-met); }
+        .bg-red-premium { background-color: var(--premium-red); }
+        .premium-input { border: none; border-bottom: 2px solid #e2e8f0; padding: 12px 0; width: 100%; transition: all 0.3s; font-weight: 500; color: #1e0b3a; background: transparent;}
+        .premium-input:focus { outline: none; border-color: var(--gold-met); }
+        .premium-card { background: white; border: 1px solid rgba(197,160,89,0.2); box-shadow: 0 10px 30px -10px rgba(30,11,58,0.1); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+<header class="bg-mauve-deep text-white sticky top-0 z-50 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-red-premium flex items-center justify-center rounded-sm rotate-45 border border-white/20">
+                <span class="rotate-[-45deg] font-bold text-xs">1070</span>
+            </div>
+            <div class="tracking-[0.2em]">
+                <h1 class="text-xl font-extrabold italic uppercase">NGO <span class="text-gold">Anderlecht</span></h1>
+                <p class="text-[10px] uppercase font-light text-white/60">Community Excellence Unit</p>
+            </div>
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-6 md:gap-8 text-[11px] uppercase font-bold tracking-widest">
+            <a th:href="@{/}" class="hover:text-gold transition-colors">Agenda</a>
+            <a th:href="@{/new}" class="text-gold border-b-2 border-gold pb-1">Nieuw Event</a>
+            <a th:href="@{/about}" class="hover:text-gold transition-colors">Over Ons</a>
+            <a th:href="@{/contact}" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-grow max-w-4xl mx-auto w-full px-6 py-20">
+    <div class="mb-12 border-l-4 border-[#c5a059] pl-6">
+        <h2 class="text-4xl font-extrabold text-[#1e0b3a] uppercase italic">Evenement <span class="text-gold">Toevoegen</span></h2>
+        <p class="text-slate-500 uppercase text-[10px] tracking-[0.3em] mt-2 font-bold">Nieuwe activiteit registreren</p>
+    </div>
+
+    <form th:action="@{/new}" th:object="${eventForm}" method="post" class="bg-white p-12 premium-card">
+
+        <div th:if="${#fields.hasAnyErrors()}" class="bg-red-50 text-[#b11226] p-4 mb-8 text-xs font-bold uppercase tracking-widest border border-red-200">
+            Er zijn fouten in het formulier. Gelieve deze na te kijken.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+            <div>
+                <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Titel van evenement</label>
+                <input type="text" th:field="*{titel}" class="premium-input" placeholder="Bijv. Buurtfeest">
+                <p th:if="${#fields.hasErrors('titel')}" th:errors="*{titel}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+            </div>
+            <div>
+                <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Datum en Tijd</label>
+                <!-- C'EST ICI QUE CA CRASHAIT : c'est bien datumTijd maintenant ! -->
+                <input type="datetime-local" th:field="*{datumTijd}" class="premium-input">
+                <p th:if="${#fields.hasErrors('datumTijd')}" th:errors="*{datumTijd}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+            </div>
+            <div>
+                <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Organisatie</label>
+                <input type="text" th:field="*{organisatie}" class="premium-input" placeholder="Naam van organisatie">
+                <p th:if="${#fields.hasErrors('organisatie')}" th:errors="*{organisatie}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+            </div>
+            <div>
+                <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Locatie</label>
+                <select th:field="*{locatieId}" class="premium-input bg-white">
+                    <option value="">Kies een locatie...</option>
+                    <option th:each="loc : ${locations}" th:value="${loc.id}" th:text="${loc.naam}"></option>
+                </select>
+                <p th:if="${#fields.hasErrors('locatieId')}" th:errors="*{locatieId}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+            </div>
+        </div>
+        <div class="mb-10">
+            <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Contact E-mailadres</label>
+            <input type="email" th:field="*{contactEmail}" class="premium-input" placeholder="info@organisatie.be">
+            <p th:if="${#fields.hasErrors('contactEmail')}" th:errors="*{contactEmail}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+        </div>
+        <div class="mb-12">
+            <label class="text-[10px] uppercase font-bold text-gold tracking-widest block mb-2">Omschrijving</label>
+            <textarea th:field="*{omschrijving}" rows="3" class="premium-input resize-none" placeholder="Wat staat er op het programma?"></textarea>
+            <p th:if="${#fields.hasErrors('omschrijving')}" th:errors="*{omschrijving}" class="text-[#b11226] text-[10px] mt-1 italic font-bold"></p>
+        </div>
+        <div class="flex justify-between items-center border-t border-slate-100 pt-8">
+            <a th:href="@{/}" class="text-xs uppercase font-bold text-slate-400 hover:text-[#1e0b3a] transition">Annuleren</a>
+            <button type="submit" class="bg-[#1e0b3a] text-white px-12 py-4 text-xs font-bold uppercase tracking-[0.2em] hover:bg-[#c5a059] transition shadow-xl">Opslaan</button>
+        </div>
+    </form>
+</main>
+
+<footer class="bg-mauve-deep text-white py-12 border-t-8 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left">
+        <p class="text-gold font-bold tracking-[0.3em] uppercase text-sm">NGO Anderlecht 1070</p>
+        <p class="text-white/40 text-[10px] uppercase mt-2 font-medium tracking-widest">© 2026 Strategy & Design Unit</p>
+    </div>
+</footer>
+</body>
+</html>

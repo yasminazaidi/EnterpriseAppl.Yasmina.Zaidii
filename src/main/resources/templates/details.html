@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Details | NGO Anderlecht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --mauve-deep: #1e0b3a; --gold-met: #c5a059; --premium-red: #b11226; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; }
+        .bg-mauve-deep { background-color: var(--mauve-deep); }
+        .text-gold { color: var(--gold-met); }
+        .bg-red-premium { background-color: var(--premium-red); }
+        .dossier-container { background: white; border: 1px solid rgba(197,160,89,0.2); box-shadow: 0 20px 40px -10px rgba(30,11,58,0.1); }
+        .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #1e0b3a; font-weight: 800; opacity: 0.5; display: block; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+<!-- HEADER -->
+<header class="bg-mauve-deep text-white sticky top-0 z-50 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-red-premium flex items-center justify-center rounded-sm rotate-45 border border-white/20">
+                <span class="rotate-[-45deg] font-bold text-xs">1070</span>
+            </div>
+            <div class="tracking-[0.2em]">
+                <h1 class="text-xl font-extrabold italic uppercase">NGO <span class="text-gold">Anderlecht</span></h1>
+                <p class="text-[10px] uppercase font-light text-white/60">Community Excellence Unit</p>
+            </div>
+        </div>
+
+        <!-- BOUTON RETOUR HEADER CORRIGÉ -->
+        <a th:href="@{/}" class="text-[10px] uppercase font-bold text-gold border border-gold px-6 py-3 hover:bg-[#c5a059] hover:text-[#1e0b3a] transition-all tracking-widest shadow-lg">
+            &larr; Terug
+        </a>
+    </div>
+</header>
+
+<main class="flex-grow max-w-5xl mx-auto w-full px-6 py-16">
+    <div class="dossier-container overflow-hidden rounded-sm relative">
+
+        <!-- TAMPON DECO -->
+        <div class="absolute top-10 right-10 border-4 border-red-premium/20 text-red-premium/20 font-extrabold uppercase tracking-widest text-xl p-4 rotate-12 pointer-events-none select-none">
+            Official Protocol
+        </div>
+
+        <div class="bg-mauve-deep p-12 text-white relative">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-1 bg-gold"></div>
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.4em]">Dossier Informatie</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold uppercase italic tracking-tighter leading-none mb-4" th:text="${event.titel}"></h1>
+            <p class="text-white/60 font-light text-xl italic" th:text="${event.organisatie}">Organisatie Naam</p>
+        </div>
+
+        <div class="p-12 grid grid-cols-1 md:grid-cols-3 gap-16 bg-white">
+
+            <div class="md:col-span-2 space-y-12">
+                <div>
+                    <span class="meta-label">Omschrijving</span>
+                    <div class="h-px w-20 bg-slate-200 mb-6"></div>
+                    <p class="text-xl leading-relaxed text-[#1e0b3a] font-medium italic border-l-4 border-gold pl-8" th:text="${event.omschrijving}"></p>
+                </div>
+                <div class="bg-white p-8 border border-[rgba(197,160,89,0.3)] shadow-sm">
+                    <span class="meta-label italic">Operationele Info</span>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                        Dit is een geverifieerd lokaal evenement. De maximale capaciteit voor deze locatie is <strong class="text-[#b11226]" th:text="${event.locatie.capaciteit}">0</strong> personen.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-10 border-l border-slate-100 pl-8">
+                <div>
+                    <span class="meta-label">Wanneer</span>
+                    <!-- AFFICHAGE DE LA DATE CORRIGÉ -->
+                    <p class="text-2xl font-extrabold text-[#1e0b3a] uppercase tracking-tighter" th:text="${#temporals.format(event.datumTijd, 'dd-MM-yyyy')}"></p>
+                    <p class="text-[#b11226] font-bold" th:text="${#temporals.format(event.datumTijd, 'HH:mm')}"></p>
+                </div>
+                <div>
+                    <span class="meta-label">Locatie</span>
+                    <p class="text-xl font-extrabold text-[#1e0b3a]" th:text="${event.locatie.naam}">Locatie Naam</p>
+                    <p class="text-xs text-slate-500 mt-1 uppercase font-bold tracking-widest" th:text="${event.locatie.adres}">Adres</p>
+                </div>
+                <div>
+                    <span class="meta-label">Contact</span>
+                    <a th:href="'mailto:' + ${event.contactEmail}" class="group flex items-center gap-2">
+                        <span class="text-[#1e0b3a] font-bold border-b-2 border-[#1e0b3a]/20 group-hover:border-[#c5a059] group-hover:text-[#c5a059] transition-all" th:text="${event.contactEmail}"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="bg-slate-50 p-8 border-t border-slate-100 flex justify-center">
+            <a th:href="@{/}" class="bg-[#1e0b3a] text-white px-12 py-4 text-xs font-bold uppercase tracking-widest hover:bg-[#c5a059] transition-all shadow-xl">
+                &larr; Terug naar Agenda
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="bg-mauve-deep text-white py-12 border-t-8 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+        <div>
+            <p class="text-gold font-bold tracking-[0.3em] uppercase text-sm">NGO Anderlecht 1070</p>
+            <p class="text-white/40 text-[10px] uppercase mt-2 font-medium tracking-widest">© 2026 Strategy & Design Unit</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda | NGO Anderlecht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --mauve-deep: #1e0b3a; --gold-met: #c5a059; --premium-red: #b11226; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfcfc; }
+        .bg-mauve-deep { background-color: var(--mauve-deep); }
+        .text-gold { color: var(--gold-met); }
+        .border-gold { border-color: var(--gold-met); }
+        .bg-red-premium { background-color: var(--premium-red); }
+        .premium-card { background: white; border: 1px solid rgba(197,160,89,0.2); box-shadow: 0 10px 30px -10px rgba(30,11,58,0.1); transition: all 0.3s ease; }
+        .premium-card:hover { transform: translateY(-5px); border-color: var(--gold-met); }
+        .gradient-line { height: 2px; background: linear-gradient(90deg, var(--gold-met), transparent); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+<header class="bg-mauve-deep text-white sticky top-0 z-50 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-red-premium flex items-center justify-center rounded-sm rotate-45 border border-white/20">
+                <span class="rotate-[-45deg] font-bold text-xs">1070</span>
+            </div>
+            <div class="tracking-[0.2em]">
+                <h1 class="text-xl font-extrabold italic uppercase">NGO <span class="text-gold">Anderlecht</span></h1>
+                <p class="text-[10px] uppercase font-light text-white/60">Community Excellence Unit</p>
+            </div>
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-6 md:gap-8 text-[11px] uppercase font-bold tracking-widest">
+            <a th:href="@{/}" class="text-gold border-b-2 border-gold pb-1">Agenda</a>
+            <a th:href="@{/new}" class="hover:text-gold transition-colors">Nieuw Event</a>
+            <a th:href="@{/about}" class="hover:text-gold transition-colors">Over Ons</a>
+            <a th:href="@{/contact}" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HÉRO BANNIÈRE -->
+<section class="bg-mauve-deep text-white py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-4 uppercase tracking-tighter italic">Samen voor de <br><span class="text-gold">Gemeenschap.</span></h2>
+        <div class="gradient-line w-64 mb-8"></div>
+        <p class="text-white/70 max-w-xl font-light text-lg italic">"Impact gedreven oplossingen voor een sterker Anderlecht."</p>
+    </div>
+</section>
+
+<!-- CONTENU PRINCIPAL (Plus de margin négative, espacement propre) -->
+<main class="flex-grow max-w-7xl mx-auto w-full px-6 py-16">
+
+    <!-- EN-TÊTE DE LA TABLE -->
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-12 gap-6">
+        <div class="border-l-4 border-[#c5a059] pl-6">
+            <h2 class="text-3xl font-extrabold text-[#1e0b3a] uppercase italic">Lokale Agenda</h2>
+            <p class="text-slate-500 uppercase text-[10px] tracking-[0.3em] mt-2 font-bold">Aankomende evenementen</p>
+        </div>
+
+        <a th:href="@{/new}" class="px-8 py-4 font-bold text-white bg-red-premium uppercase text-xs tracking-widest hover:bg-[#8b0c1a] transition shadow-lg whitespace-nowrap text-center w-full sm:w-auto">
+            + Evenement Toevoegen
+        </a>
+    </div>
+
+    <!-- LA TABLE -->
+    <div class="overflow-hidden rounded-sm border border-[rgba(197,160,89,0.2)] bg-white shadow-xl">
+        <table class="min-w-full divide-y divide-slate-100">
+            <thead class="bg-[#fcfcfc] border-b border-[rgba(197,160,89,0.3)]">
+            <tr>
+                <th class="py-5 px-8 text-left text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 italic">Project</th>
+                <th class="py-5 px-8 text-left text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 italic">Organisatie</th>
+                <th class="py-5 px-8 text-center text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 italic">Actie</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+            <tr th:each="event : ${events}" class="bg-white hover:bg-[#fcfcfc] transition-colors group">
+                <td class="py-6 px-8">
+                    <span class="block text-lg font-extrabold text-[#1e0b3a] group-hover:text-[#c5a059] transition-colors" th:text="${event.titel}">Titel</span>
+                </td>
+                <td class="py-6 px-8">
+                    <span class="text-slate-500 font-medium italic" th:text="${event.organisatie}">Organisatie</span>
+                </td>
+                <td class="py-6 px-8 text-center">
+                    <a th:href="@{/details/{id}(id=${event.id})}"
+                       class="inline-block border border-[#1e0b3a] text-[#1e0b3a] px-6 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#1e0b3a] hover:text-white transition-all shadow-sm">
+                        Bekijk Details
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(events)}">
+                <td colspan="3" class="py-12 text-center text-slate-400 font-medium italic">
+                    Er zijn momenteel geen evenementen gepland.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="bg-mauve-deep text-white py-12 border-t-8 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+        <div>
+            <p class="text-gold font-bold tracking-[0.3em] uppercase text-sm">NGO Anderlecht 1070</p>
+            <p class="text-white/40 text-[10px] uppercase mt-2 font-medium tracking-widest">© 2026 Strategy & Design Unit</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
