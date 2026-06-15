@@ -1,6 +1,7 @@
-package com.example.demo.repository;
+package repository;
 
-import com.example.demo.model.Event;
+
+import be.enterpriseapps.ngoapp.model.demo.model.Event;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 

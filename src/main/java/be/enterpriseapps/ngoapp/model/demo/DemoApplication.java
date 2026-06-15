@@ -1,4 +1,4 @@
-package com.example.demo;
+package be.enterpriseapps.ngoapp.model.demo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

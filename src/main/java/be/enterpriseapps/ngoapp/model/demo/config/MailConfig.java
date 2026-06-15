@@ -1,4 +1,4 @@
-package java.com.example.demo.config;
+package be.enterpriseapps.ngoapp.model.demo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

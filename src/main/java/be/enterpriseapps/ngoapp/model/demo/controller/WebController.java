@@ -1,11 +1,11 @@
-package java.com.example.demo.controller;
+package be.enterpriseapps.ngoapp.model.demo.controller;
 
-import java.com.example.demo.dto.ContactForm;
-import java.com.example.demo.dto.EventForm;
-import java.com.example.demo.model.Event;
-import java.com.example.demo.model.Location;
-import com.example.demo.repository.EventRepository;
-import com.example.demo.repository.LocationRepository;
+import be.enterpriseapps.ngoapp.dto.ContactForm;
+import be.enterpriseapps.ngoapp.dto.EventForm;
+import be.enterpriseapps.ngoapp.Event;
+import be.enterpriseapps.ngoapp.Location;
+import be.enterpriseapps.ngoapp.repository.EventRepository;
+import be.enterpriseapps.ngoapp.repository.LocationRepository;
 import jakarta.validation.Valid;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;

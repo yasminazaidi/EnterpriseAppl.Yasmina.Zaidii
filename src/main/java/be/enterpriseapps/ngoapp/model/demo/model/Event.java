@@ -1,4 +1,4 @@
-package java.com.example.demo.model;
+package be.enterpriseapps.ngoapp.model.demo.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
