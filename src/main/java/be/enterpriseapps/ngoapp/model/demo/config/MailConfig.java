@@ -16,9 +16,9 @@ public class MailConfig {
         mailSender.setHost("sandbox.smtp.mailtrap.io");
         mailSender.setPort(2525);
 
-        // Remplace ici par les identifiants de Yasmine
-        mailSender.setUsername("ton_username_ici");
-        mailSender.setPassword("ton_password_ici");
+
+        mailSender.setUsername("3e69880461d8ec");
+        mailSender.setPassword("bf9bf39aede194");
 
         Properties props = mailSender.getJavaMailProperties();
         props.put("mail.transport.protocol", "smtp");
